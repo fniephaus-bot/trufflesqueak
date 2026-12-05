@@ -581,8 +581,8 @@ public final class ClassObject extends AbstractSqueakObjectWithClassAndHash {
     }
 
     /**
-     * A strict convenience wrapper around {@link #lookupInMethodDictSlow(AbstractSqueakObjectWithClassAndHash)} that only
-     * returns compiled methods.
+     * A strict convenience wrapper around {@link #lookupInMethodDictSlow} that only returns
+     * compiled methods.
      * <p>
      * This acts as a safe filter. It returns {@code null} if the underlying lookup results in a
      * structural failure (such as #doesNotUnderstand: or #cannotInterpret:) OR if the lookup
