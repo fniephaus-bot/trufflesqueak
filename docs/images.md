@@ -72,8 +72,11 @@ trufflesqueak --headless --code "Smalltalk version" Pharo.image
 Notes:
 
 - Pharo calls C libraries through its foreign function interface (`ThreadedFFI`). TruffleSqueak
-  implements callouts on the calling thread with Java's Foreign Function & Memory API; callbacks
-  and worker threads are not supported.
+  implements it with Java's Foreign Function & Memory API. All calls run on the thread of the
+  image, also those of worker runners, and callbacks are only supported on this thread.
+- Use the JVM standalone for Pharo's user interface and for other code that calls C libraries. In
+  native standalones, only functions with signatures that were registered when the standalone was
+  built can be called (a restriction of Native Image), and callbacks are not available.
 - Libraries that the image looks up by name (for example `libcairo`, `libgit2`, `libSDL2`) must be
   installed on the system. Pharo's user interface requires `libSDL2`. The image only searches the
   directories of the image and the VM, `LD_LIBRARY_PATH`, and the usual x86-64 library directories
