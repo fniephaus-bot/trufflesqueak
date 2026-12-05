@@ -135,7 +135,8 @@ public final class DispatchSelector1Node extends DispatchSelectorNode {
             return new DispatchDirectMethod1Node(assumptions, method);
         }
 
-        private static DispatchDirectMessageFallback1Node createMessageFallbackNode(final AbstractSqueakObjectWithClassAndHash selector, final Assumption[] assumptions, final ClassObject receiverClass) {
+        private static DispatchDirectMessageFallback1Node createMessageFallbackNode(final AbstractSqueakObjectWithClassAndHash selector, final Assumption[] assumptions,
+                        final ClassObject receiverClass) {
             final CompiledCodeObject fallbackMethod = receiverClass.resolveDispatchFailure(selector);
             return new DispatchDirectMessageFallback1Node(assumptions, selector, fallbackMethod);
         }

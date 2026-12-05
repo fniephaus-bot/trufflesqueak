@@ -104,7 +104,8 @@ public final class DispatchSelector3Node extends DispatchSelectorNode {
             return new DispatchDirectMethod3Node(assumptions, method);
         }
 
-        private static DispatchDirectMessageFallback3Node createMessageFallbackNode(final AbstractSqueakObjectWithClassAndHash selector, final Assumption[] assumptions, final ClassObject receiverClass) {
+        private static DispatchDirectMessageFallback3Node createMessageFallbackNode(final AbstractSqueakObjectWithClassAndHash selector, final Assumption[] assumptions,
+                        final ClassObject receiverClass) {
             final CompiledCodeObject fallbackMethod = receiverClass.resolveDispatchFailure(selector);
             return new DispatchDirectMessageFallback3Node(assumptions, selector, fallbackMethod);
         }
@@ -217,7 +218,8 @@ public final class DispatchSelector3Node extends DispatchSelectorNode {
         public abstract Object execute(VirtualFrame frame, boolean canPrimFail, AbstractSqueakObjectWithClassAndHash selector, Object receiver, Object arg1, Object arg2, Object arg3);
 
         @Specialization
-        protected static final Object doIndirect(final VirtualFrame frame, final boolean canPrimFail, final AbstractSqueakObjectWithClassAndHash selector, final Object receiver, final Object arg1, final Object arg2,
+        protected static final Object doIndirect(final VirtualFrame frame, final boolean canPrimFail, final AbstractSqueakObjectWithClassAndHash selector, final Object receiver, final Object arg1,
+                        final Object arg2,
                         final Object arg3,
                         @Bind final Node node,
                         @Cached(inline = true) final SqueakObjectClassNode classNode,

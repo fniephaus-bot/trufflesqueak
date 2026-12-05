@@ -97,7 +97,8 @@ public final class DispatchSelector5Node extends DispatchSelectorNode {
             return new DispatchDirectMethod5Node(assumptions, method);
         }
 
-        private static DispatchDirectMessageFallback5Node createMessageFallbackNode(final AbstractSqueakObjectWithClassAndHash selector, final Assumption[] assumptions, final ClassObject receiverClass) {
+        private static DispatchDirectMessageFallback5Node createMessageFallbackNode(final AbstractSqueakObjectWithClassAndHash selector, final Assumption[] assumptions,
+                        final ClassObject receiverClass) {
             final CompiledCodeObject fallbackMethod = receiverClass.resolveDispatchFailure(selector);
             return new DispatchDirectMessageFallback5Node(assumptions, selector, fallbackMethod);
         }
@@ -208,10 +209,12 @@ public final class DispatchSelector5Node extends DispatchSelectorNode {
 
     @GenerateInline(false)
     public abstract static class DispatchIndirect5Node extends AbstractNode {
-        public abstract Object execute(VirtualFrame frame, boolean canPrimFail, AbstractSqueakObjectWithClassAndHash selector, Object receiver, Object arg1, Object arg2, Object arg3, Object arg4, Object arg5);
+        public abstract Object execute(VirtualFrame frame, boolean canPrimFail, AbstractSqueakObjectWithClassAndHash selector, Object receiver, Object arg1, Object arg2, Object arg3, Object arg4,
+                        Object arg5);
 
         @Specialization
-        protected static final Object doIndirect(final VirtualFrame frame, final boolean canPrimFail, final AbstractSqueakObjectWithClassAndHash selector, final Object receiver, final Object arg1, final Object arg2,
+        protected static final Object doIndirect(final VirtualFrame frame, final boolean canPrimFail, final AbstractSqueakObjectWithClassAndHash selector, final Object receiver, final Object arg1,
+                        final Object arg2,
                         final Object arg3, final Object arg4, final Object arg5,
                         @Bind final Node node,
                         @Cached(inline = true) final SqueakObjectClassNode classNode,
@@ -300,7 +303,8 @@ public final class DispatchSelector5Node extends DispatchSelectorNode {
 
             @Specialization(guards = "lookupResult == null")
             protected static final Object[] doMessageFallback(final Node node, final VirtualFrame senderFrame, final Object receiver, final Object arg1, final Object arg2, final Object arg3,
-                            final Object arg4, final Object arg5, final ClassObject receiverClass, @SuppressWarnings("unused") final Object lookupResult, final AbstractSqueakObjectWithClassAndHash selector,
+                            final Object arg4, final Object arg5, final ClassObject receiverClass, @SuppressWarnings("unused") final Object lookupResult,
+                            final AbstractSqueakObjectWithClassAndHash selector,
                             @Cached(inline = false) final AbstractPointersObjectWriteNode writeNode) {
                 final Object[] arguments = new Object[]{arg1, arg2, arg3, arg4, arg5};
                 final PointersObject message = getContext(node).newMessage(writeNode, selector, receiverClass, arguments);
@@ -309,7 +313,8 @@ public final class DispatchSelector5Node extends DispatchSelectorNode {
 
             @Specialization(guards = {"targetObject != null", "!isCompiledCodeObject(targetObject)"})
             protected static final Object[] doObjectAsMethod(final Node node, final VirtualFrame senderFrame, final Object receiver, final Object arg1, final Object arg2, final Object arg3,
-                            final Object arg4, final Object arg5, @SuppressWarnings("unused") final ClassObject receiverClass, final Object targetObject, final AbstractSqueakObjectWithClassAndHash selector) {
+                            final Object arg4, final Object arg5, @SuppressWarnings("unused") final ClassObject receiverClass, final Object targetObject,
+                            final AbstractSqueakObjectWithClassAndHash selector) {
                 final Object[] arguments = new Object[]{arg1, arg2, arg3, arg4, arg5};
                 return FrameAccess.newOAMWith(senderFrame, targetObject, selector, getContext(node).asArrayOfObjects(arguments), receiver);
             }

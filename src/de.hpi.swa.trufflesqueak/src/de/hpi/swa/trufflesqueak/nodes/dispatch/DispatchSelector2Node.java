@@ -135,7 +135,8 @@ public final class DispatchSelector2Node extends DispatchSelectorNode {
             return new DispatchDirectMethod2Node(assumptions, method);
         }
 
-        private static DispatchDirectMessageFallback2Node createMessageFallbackNode(final AbstractSqueakObjectWithClassAndHash selector, final Assumption[] assumptions, final ClassObject receiverClass) {
+        private static DispatchDirectMessageFallback2Node createMessageFallbackNode(final AbstractSqueakObjectWithClassAndHash selector, final Assumption[] assumptions,
+                        final ClassObject receiverClass) {
             final CompiledCodeObject fallbackMethod = receiverClass.resolveDispatchFailure(selector);
             return new DispatchDirectMessageFallback2Node(assumptions, selector, fallbackMethod);
         }
@@ -248,7 +249,8 @@ public final class DispatchSelector2Node extends DispatchSelectorNode {
         public abstract Object execute(VirtualFrame frame, boolean canPrimFail, AbstractSqueakObjectWithClassAndHash selector, Object receiver, Object arg1, Object arg2);
 
         @Specialization
-        protected static final Object doIndirect(final VirtualFrame frame, final boolean canPrimFail, final AbstractSqueakObjectWithClassAndHash selector, final Object receiver, final Object arg1, final Object arg2,
+        protected static final Object doIndirect(final VirtualFrame frame, final boolean canPrimFail, final AbstractSqueakObjectWithClassAndHash selector, final Object receiver, final Object arg1,
+                        final Object arg2,
                         @Bind final Node node,
                         @Cached(inline = true) final SqueakObjectClassNode classNode,
                         @Cached final ResolveMethodNode methodNode,
@@ -321,7 +323,8 @@ public final class DispatchSelector2Node extends DispatchSelectorNode {
         @GenerateInline
         @GenerateCached(false)
         protected abstract static class CreateFrameArgumentsForIndirectCall2Node extends AbstractNode {
-            abstract Object[] execute(Node node, VirtualFrame senderFrame, Object receiver, Object arg1, Object arg2, ClassObject receiverClass, Object lookupResult, AbstractSqueakObjectWithClassAndHash selector);
+            abstract Object[] execute(Node node, VirtualFrame senderFrame, Object receiver, Object arg1, Object arg2, ClassObject receiverClass, Object lookupResult,
+                            AbstractSqueakObjectWithClassAndHash selector);
 
             @Specialization
             @SuppressWarnings("unused")
