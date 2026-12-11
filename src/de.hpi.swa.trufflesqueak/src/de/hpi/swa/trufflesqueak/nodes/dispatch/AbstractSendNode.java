@@ -288,6 +288,13 @@ abstract class AbstractSendNode extends AbstractDispatchNode {
         final AbstractDispatchDirectNode[] newNodes = Arrays.copyOf(directNodes, directNodes.length + 1);
         newNodes[directNodes.length] = node;
         directNodes = insert(newNodes);
+        if (newNodes.length == 2) {
+            /*
+             * Several receiver classes with one target are harmless, a second target is real
+             * polymorphism: a copy of the enclosing method per caller may see only one of them.
+             */
+            reportPolymorphicSpecialize();
+        }
         return node;
     }
 
