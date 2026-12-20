@@ -35,11 +35,12 @@ public abstract class AbstractCreateFrameArgumentsForIndirectCallNode extends Ab
 
     @TruffleBoundary
     private static PointersObject wrapNestedMessages(final SqueakImageContext image,
-                    final AbstractPointersObjectWriteNode writeNode, PointersObject message, final ClassObject[] lookupClasses) {
+                  final AbstractPointersObjectWriteNode writeNode, final PointersObject message, final ClassObject[] lookupClasses) {
         final NativeObject ciSelector = image.cannotInterpretSelector;
+        PointersObject wrapped = message;
         for (int i = 1; i < lookupClasses.length; i++) {
-            message = image.newMessage(writeNode, ciSelector, lookupClasses[i], new Object[]{message});
+            wrapped = image.newMessage(writeNode, ciSelector, lookupClasses[i], new Object[]{wrapped});
         }
-        return message;
+        return wrapped;
     }
 }
